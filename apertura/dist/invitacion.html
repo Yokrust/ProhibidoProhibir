@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Una invitación de Prohibido Prohibir! Información provisional para explorar el próximo encuentro.">
+  <title>La invitación — Prohibido Prohibir!</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/prohibido-symbol.svg">
+  <link rel="stylesheet" href="./invitation.css?v=18">
+  <script type="module" src="./invitation-entry.js?v=18"></script>
+</head>
+<body class="invitation invitation-document" data-act="black">
+  <section class="invitation-frame" aria-label="Apertura de la invitación" tabindex="-1">
+    <h1 class="invitation-title"><span>TE</span><span>NECESITAMOS</span></h1>
+    <img class="invitation-image" src="./assets/invitation/mano-tinta.webp" width="1024" height="1024" alt="Una mano extendida hacia quien mira, marcada de tinta.">
+    <button class="invitation-continue" type="button">Ver la invitación</button>
+  </section>
+  <div class="invitation-info" hidden>
+    <header class="invitation-header invitation-width">
+      <a href="./proyecto.html" data-invitation-return>Volver al proyecto</a>
+      <img src="./assets/brand/prohibido-symbol.svg" width="392" height="452" alt="" class="invitation-symbol">
+    </header>
+    <main id="invitation-content" class="invitation-width" tabindex="-1" aria-labelledby="invitation-info-title">
+      <p class="invitation-provisional">Información provisional</p>
+      <h1 id="invitation-info-title">Una invitación<br>a intervenir.</h1>
+      <p class="invitation-lead">Queremos abrir un espacio para compartir preguntas, ensayar una idea y construir una pieza en común.</p>
+      <section class="invitation-row" aria-labelledby="invitation-proposal">
+        <h2 id="invitation-proposal">Lo que proponemos</h2>
+        <p>Un proceso de encuentro, intercambio y experimentación. Un punto de partida abierto para trabajar con otras miradas y encontrar una forma propia de participar.</p>
+      </section>
+      <section class="invitation-row" aria-labelledby="invitation-participation">
+        <h2 id="invitation-participation">Tu participación</h2>
+        <p>Una idea breve, una selección de tu trabajo y las preguntas que te gustaría poner en conversación. Este texto sirve únicamente como muestra de la invitación.</p>
+      </section>
+      <dl class="invitation-details">
+        <div><dt>Formato</dt><dd>Por definir</dd></div>
+        <div><dt>Lugar y fecha</dt><dd>Por definir</dd></div>
+        <div><dt>Contacto</dt><dd>Por definir</dd></div>
+      </dl>
+      <p class="invitation-draft-note">Texto de ejemplo. La propuesta, las condiciones de participación y el contacto se completarán más adelante.</p>
+    </main>
+    <footer class="invitation-footer invitation-width">
+      <img src="./assets/brand/prohibido-wordmark-red.webp" width="1600" height="221" alt="Prohibido Prohibir!">
+      <a href="./proyecto.html" data-invitation-return>Volver al proyecto</a>
+    </footer>
+  </div>
+  <noscript><style>.invitation-frame{display:none}.invitation-info[hidden]{display:block!important}.invitation{background:#fff;color:#000}</style></noscript>
+</body>
+</html>

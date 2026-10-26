@@ -13,20 +13,27 @@
 :root{--brand-red:#ec1d25}
 .white-signature{width:166px;display:block;font:inherit;letter-spacing:normal}
 .white-signature img{display:block;width:100%;height:auto}
-.white-project-link{position:absolute;left:13%;top:calc(80% + 28px);min-height:44px;padding:12px 0;color:#000;font:10px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;text-underline-offset:3px;touch-action:manipulation}
+.white-project-link,.white-invitation-link{position:absolute;left:13%;top:calc(80% + 28px);min-height:44px;padding:12px 0;color:#000;font:10px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;text-underline-offset:3px;touch-action:manipulation}
+.white-invitation-link{left:calc(13% + 136px)}
+.white-project-link[hidden]+.white-invitation-link{display:none}
+.white-invitation-link:hover{color:#d21820}
 .white-project-link:hover{color:var(--brand-red)}
-.entry-alternatives{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:40px;font-size:.6875rem;line-height:1.5;color:#bdbdbd}
-.entry-alternatives a,.entry-text-button{display:inline-block;min-height:44px;padding:12px 10px;color:inherit;text-decoration:underline;text-underline-offset:4px}
-.entry-text-button{background:transparent;font:inherit;line-height:inherit}
-.entry-alternatives a:hover,.entry-text-button:hover{color:#fff}
 .noscript-note a{color:inherit}
-@media(max-width:700px){.white-signature{width:148px}.white-project-link{top:calc(80% + 24px)}}
+@media(max-width:700px){.white-signature{width:148px}.white-project-link,.white-invitation-link{top:calc(80% + 24px)}}
+@media(max-width:340px){.white-invitation-link{left:calc(13% + 116px)}}
 .white-project-link:hover{color:#d21820}
 @media(max-height:360px){
   .white-signature{top:auto;bottom:60px}
-  .white-project-link{top:auto;bottom:12px}
+  .white-project-link,.white-invitation-link{top:auto;bottom:12px}
   .entry{padding:12px}
   .enter-button{min-height:44px;padding:8px 24px}
   .entry-note{margin-top:4px;font-size:10px;line-height:1.4}
-  .entry-alternatives{margin-top:8px}
 }
+
+/* The same white surface carries the experience into the reading. */
+html.project-open,html.project-open body{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto;background:#fff;color-scheme:light}
+html.project-transition,html.project-transition body{overflow:hidden}
+.project-open .experience{position:fixed;inset:0;z-index:20;background:#fff;transition:opacity 420ms cubic-bezier(.4,0,.2,1);pointer-events:none}
+.project-open .experience.reading-exit{opacity:0}
+.reading-mark{position:fixed;z-index:25;pointer-events:none;transform-origin:0 0;max-width:none}
+@media(prefers-reduced-motion:reduce){.project-open .experience{transition:none}}

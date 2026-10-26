@@ -1,6 +1,6 @@
 # Prohibido Prohibir — luz, censura y vacío
 
-Apertura audiovisual de 24 segundos, seguida por un campo blanco interactivo sin límite de tiempo. La presentación editorial del proyecto y los colaboradores está en `dist/proyecto.html`, accesible desde la entrada y desde el campo blanco. El contacto y las condiciones de la invitación quedan pendientes de definición.
+Apertura audiovisual de 24 segundos, seguida por un campo blanco interactivo sin límite de tiempo. La presentación editorial del proyecto y los colaboradores está en `dist/proyecto.html`, accesible desde el campo blanco. La invitación tiene su propio acceso en `dist/invitacion.html`, con información de ejemplo; el contacto y las condiciones de participación quedan pendientes de definición.
 
 ## Recorrido
 
@@ -24,15 +24,25 @@ Los cambios cromáticos rápidos tienen contraste ajustado; esta implementación
 
 ## Entrada y reproducción
 
-Una pantalla negra con **Entrar** inicia la secuencia y activa Web Audio en el mismo gesto. **Entrar sin animación** permite abrir directamente el campo blanco en silencio y con respuesta estática al gesto, independientemente de la preferencia del sistema. **Leer el proyecto** abre la presentación sin iniciar la experiencia. El aviso breve de luces y sonido y la indicación de Escape aparecen únicamente antes de entrar. No se intenta eludir las restricciones de reproducción automática del navegador.
+Una pantalla negra muestra únicamente **Entrar** y **Sonido y luces**. El gesto activa Web Audio e inicia la secuencia. La preferencia de movimiento reducido del sistema se respeta automáticamente al pulsar Entrar: abre el campo blanco en silencio y con respuesta estática al gesto. No hay un segundo botón de entrada ni un acceso editorial previo. No se intenta eludir las restricciones de reproducción automática del navegador.
 
-Durante los primeros 24 segundos no hay controles visibles ni reacciones al ratón, al tacto o a Espacio. En el campo blanco, la incisión ofrece una zona de interacción de hasta 156 × 72 px, ajustada al ancho de la pantalla, para ratón y tacto. Con teclado, Tab enfoca la incisión y mantener Espacio o Intro produce la misma tensión. Las instrucciones completas están disponibles para lectores de pantalla. El logotipo oficial aparece desde los 7 s de blanco; a los 9 s se ofrece **Leer el proyecto**, oculto también al teclado hasta ese momento. Ambos aparecen inmediatamente sin animación. El enlace permite navegar a la presentación y detiene el motor mediante `pagehide`.
+Durante los primeros 24 segundos no hay controles visibles ni reacciones al ratón, al tacto o a Espacio. En el campo blanco, la incisión ofrece una zona de interacción de hasta 156 × 72 px, ajustada al ancho de la pantalla, para ratón y tacto. Con teclado, Tab enfoca la incisión y mantener Espacio o Intro produce la misma tensión. Las instrucciones completas están disponibles para lectores de pantalla. El logotipo oficial aparece desde los 7 s de blanco; a los 9 s se ofrece **Leer el proyecto**, oculto también al teclado hasta ese momento. Ambos aparecen inmediatamente con movimiento reducido. La presentación se prepara en segundo plano durante la apertura. **Leer el proyecto** la muestra en el mismo documento, sobre el mismo blanco: la huella se desvanece y el nombre pequeño se convierte en el encabezado durante 900 ms. El símbolo, la navegación y el texto acompañan ese cambio con una aparición gradual. No se recarga la página ni se reproduce sonido. El movimiento reducido hace el cambio inmediato. El campo queda pausado; volver a la experiencia o usar Atrás recupera la incisión y la huella acumulada. La dirección `proyecto.html` conserva su acceso directo y su lectura sin JavaScript. Si la preparación falla, el enlace usa esa navegación normal.
 
-Escape corta la reproducción o cancela el gesto activo y vuelve a la entrada. Cambiar de pestaña o abandonar la página también detiene la experiencia; no se reanuda sin otra entrada explícita. Una nueva entrada reinicia las marcas del campo blanco. Se conserva la preferencia de movimiento reducido. Si falla la activación del audio, se muestra el error en la entrada y permite reintentar.
+Escape corta la reproducción o cancela el gesto activo y vuelve a la entrada. Cambiar de pestaña o abandonar la página también detiene la experiencia; no se reanuda sin otra entrada explícita. Una nueva entrada reinicia las marcas del campo blanco; volver desde la presentación conserva las marcas. Se conserva la preferencia de movimiento reducido. Si falla la activación del audio, se muestra el error en la entrada y permite reintentar.
 
 Los primeros 9 segundos conservan exactamente sus drones y ruido filtrado. Desde el segundo 9 se corta la salida y se suspende AudioContext. La aparición del cartel, los nombres, los créditos y el campo blanco permanecen en silencio. No contiene grabaciones humanas ni sonidos tomados de archivos históricos.
 
-Las marcas se precargan al abrir la página. Entrar activa Web Audio en el gesto y espera la carga de los recursos antes de iniciar el tiempo. Si falla una marca, se muestra un error recuperable en la entrada y se mantienen disponibles la entrada sin animación y la presentación editorial.
+Las marcas se precargan al abrir la página. Entrar activa Web Audio en el gesto y espera la carga de los recursos antes de iniciar el tiempo. Si falla una marca de la apertura, se muestra un error recuperable en la entrada. La presentación mantiene su dirección propia para acceso directo.
+
+## Invitación
+
+En el campo blanco, **La invitación** aparece junto a **Leer el proyecto** a los 9 s, sin modificar el modelo de la incisión ni el flujo. En la presentación se accede desde **Invitación** en la navegación y desde **Abrir la invitación**, al final de los colaboradores.
+
+El acceso corta inmediatamente a negro y pausa la superficie anterior. La secuencia es independiente de la apertura original: 180 ms de negro vacío, **TE NECESITAMOS** fijo hasta los 1,9 s, una mano extendida marcada de tinta en el centro hasta los 4,2 s y un corte seco a la información sobre blanco. No hay sonido, disoluciones, desplazamiento, zoom ni nuevos flashes. **Ver la invitación** permite adelantar la lectura. Con movimiento reducido, **Continuar** cambia del llamado a la imagen y **Ver la invitación** abre la información; no hay cambios automáticos.
+
+El texto está señalado como **Información provisional** y **Texto de ejemplo**. Formato, lugar, fecha y contacto figuran por definir; no se inventan condiciones ni datos de personas. Volver o Escape recupera la superficie anterior, su posición de lectura y las marcas del campo blanco. Atrás y Adelante conservan este recorrido. La invitación mantiene dirección propia y, sin JavaScript, presenta directamente la información de ejemplo.
+
+La mano es una imagen original generada con la herramienta integrada ImageGen, con una composición de tinta y fotocopia en blanco y negro. El original y el prompt final se conservan en `source-art/invitation-mano.png` y `source-art/invitation-mano.prompt.md`; la copia web es `dist/assets/invitation/mano-tinta.webp`.
 
 ## Ejecución local
 
@@ -51,6 +61,8 @@ Abrir `http://127.0.0.1:4173/`. No requiere instalación ni compilación.
 - `dist/sequence.js`: tiempos de los flashes, la irrupción del cartel, los nombres, los créditos y las pausas blancas.
 - `dist/light-field.js`: campos cromáticos a pantalla completa y figuras fugaces.
 - `dist/experience.js`: dibujo Canvas 2D y ciclo de reproducción.
+- `dist/project-reading.js`: preparación editorial, transición del nombre sobre blanco, pausa sin borrar la huella y navegación con historial.
+- `dist/invitacion.html`, `dist/invitation.css`, `dist/invitation.js` y `dist/invitation-entry.js`: llamado, imagen central, información provisional, interrupción sobre negro y regreso a la superficie anterior.
 - `dist/typography.js`: precarga y composición de las marcas oficiales, adaptadas sin deformación a cada pantalla.
 - `dist/white-space.js`: incisión permanente, resistencia al gesto, acumulación y entrada por ratón, tacto y teclado.
 - `dist/liquid-flow.js`: volumen del líquido, adhesión al borde, descenso viscoso y depósito permanente del rastro.

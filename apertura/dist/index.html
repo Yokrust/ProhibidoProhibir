@@ -7,9 +7,11 @@
   <meta name="description" content="Prohibido Prohibir! Arte, intervención y crítica social. Una apertura audiovisual y un campo blanco interactivo.">
   <title>Prohibido Prohibir!</title>
   <link rel="icon" type="image/svg+xml" href="./assets/brand/prohibido-symbol.svg">
-  <link rel="stylesheet" href="./style.css?v=15">
+  <link rel="stylesheet" href="./style.css?v=18">
+  <link rel="stylesheet" href="./proyecto.css?v=18">
+  <link rel="stylesheet" href="./invitation.css?v=18">
   <link rel="preload" as="image" href="./assets/brand/prohibido-cartel.webp">
-  <script type="module" src="./experience.js?v=16"></script>
+  <script type="module" src="./experience.js?v=18"></script>
 </head>
 <body>
   <main id="experience" class="experience" tabindex="-1" aria-label="Prohibido Prohibir, experiencia audiovisual experimental">
@@ -21,22 +23,20 @@
       <span class="white-instruction" aria-hidden="true" hidden>mantén</span>
       <div class="white-signature" aria-hidden="true"><img src="./assets/brand/prohibido-wordmark-red.webp" width="1600" height="221" alt=""></div>
       <a class="white-project-link" href="./proyecto.html" hidden>Leer el proyecto</a>
+      <a class="white-invitation-link" href="./invitacion.html">La invitación</a>
       <p id="white-help" class="sr-only">Mantén pulsada la incisión, o mantén Espacio o Intro, para tensar el blanco. Puedes arrastrar mientras mantienes pulsado. Al soltar, la huella roja sigue extendiéndose y permanece. Con movimiento reducido, la huella cambia únicamente al intervenir. Escape vuelve a la entrada.</p>
     </section>
     <h1 class="sr-only">Prohibido Prohibir!</h1>
     <section class="entry" id="entry" aria-label="Entrada a la experiencia">
       <div class="entry-content">
         <button id="enter" class="enter-button" aria-describedby="entry-note">Entrar</button>
-        <p id="entry-note" class="entry-note">Luces rápidas y sonido. Esc para salir.</p>
+        <p id="entry-note" class="entry-note">Sonido y luces</p>
         <p id="entry-error" class="entry-error" role="alert" hidden></p>
-        <div class="entry-alternatives">
-          <button id="enter-quiet" class="entry-text-button">Entrar sin animación</button>
-          <a href="./proyecto.html">Leer el proyecto</a>
-        </div>
       </div>
     </section>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
     <noscript><p class="noscript-note">Activa JavaScript para iniciar la experiencia, o <a href="./proyecto.html">lee el proyecto</a>.</p></noscript>
   </main>
+  <div id="project-reading" class="project-reading" hidden inert></div>
 </body>
 </html>

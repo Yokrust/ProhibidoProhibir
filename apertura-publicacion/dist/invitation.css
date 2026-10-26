@@ -1,0 +1,51 @@
+@font-face{font-family:'Invitation Display';src:url('./assets/anton.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+.invitation{margin:0;background:#000;color:#fff;font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:dark;min-height:100svh;user-select:text;touch-action:pan-y}
+.invitation,.invitation *{box-sizing:border-box}
+.invitation [hidden]{display:none!important}
+.invitation a{color:inherit;text-underline-offset:4px}
+.invitation a:focus-visible,.invitation button:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.invitation-frame{position:relative;height:100svh;min-height:220px;overflow:hidden;background:#000}
+.invitation-frame:focus,.invitation #invitation-content:focus{outline:none}
+.invitation-title{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);margin:0;font:400 min(14vw,20svh,174px)/.95 'Invitation Display','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em}
+.invitation-title span{display:block}
+.invitation-title span:first-child{font-size:.58em;line-height:1;margin-bottom:.12em}
+.invitation-image{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(42svh,58vw,340px);height:auto;aspect-ratio:1;object-fit:contain}
+.invitation[data-act="black"] .invitation-title,.invitation[data-act="black"] .invitation-image,.invitation[data-act="title"] .invitation-image,.invitation[data-act="image"] .invitation-title{display:none}
+.invitation-continue{position:absolute;left:12%;bottom:max(24px,6svh);min-height:44px;padding:12px 0;border:0;border-radius:0;background:transparent;color:#fff;font:12px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;touch-action:manipulation}
+.invitation[data-act="black"] .invitation-continue{visibility:hidden}
+.invitation[data-act="info"]{background:#fff;color:#000;color-scheme:light}
+.invitation-width{width:76%;max-width:1320px;margin-inline:auto}
+.invitation-header{min-height:126px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.invitation-symbol{display:block;width:26px;height:auto}
+.invitation .invitation-provisional{margin:70px 0 30px;font-size:11px;color:#d21820}
+.invitation #invitation-info-title{margin:0;font-size:clamp(46px,7.6vw,112px);line-height:1;letter-spacing:-.06em;font-weight:500}
+.invitation .invitation-lead{max-width:405px;margin:54px 0 138px 38%;font-size:18px;line-height:1.6;letter-spacing:-.018em}
+.invitation-row{display:grid;grid-template-columns:38% 62%;padding-block:24px 88px;border-top:1px solid #000}
+.invitation-row h2{margin:0;font-size:12px;line-height:1.5;font-weight:400}
+.invitation-row p{max-width:370px;margin:60px 0 0;font-size:16px;line-height:1.65;letter-spacing:-.012em}
+.invitation-details{margin:0;padding-block:24px 60px;border-top:1px solid #000;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.invitation-details dt{font-size:11px;margin-bottom:24px}
+.invitation-details dd{font-size:14px;margin:0}
+.invitation .invitation-draft-note{margin:0 0 110px 38%;max-width:370px;font-size:11px;line-height:1.6;color:#555}
+.invitation-footer{border-top:1px solid #000;padding-block:28px 54px;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;font-size:11px}
+.invitation-footer img{display:block;width:166px;height:auto}
+.invitation[data-act="info"] a:hover{color:#d21820}
+html.invitation-open,html.invitation-open body{overflow:hidden!important}
+.invitation-overlay{position:fixed;inset:0;z-index:100;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.invitation-document{width:100%;overflow-x:hidden}
+@media(max-width:700px){
+  .invitation-width{width:78%}
+  .invitation-title{left:11%;right:11%;font-size:min(14vw,20svh)}
+  .invitation-continue{left:11%}
+  .invitation-header{min-height:100px}
+  .invitation .invitation-provisional{margin:58px 0 27px}
+  .invitation #invitation-info-title{font-size:clamp(38px,11.8vw,68px)}
+  .invitation .invitation-lead{margin:42px 0 94px;max-width:300px;font-size:16px}
+  .invitation-row{display:block;padding-bottom:76px}
+  .invitation-row p{margin-top:46px;font-size:15px;line-height:1.7}
+  .invitation-details{grid-template-columns:1fr;row-gap:28px;padding-bottom:56px}
+  .invitation-details dt{margin-bottom:8px}
+  .invitation .invitation-draft-note{margin:0 0 82px;max-width:300px}
+  .invitation-footer{flex-direction:column;gap:30px}
+  .invitation-footer img{width:148px}
+}

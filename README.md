@@ -12,6 +12,7 @@ Abrir `http://127.0.0.1:4173/`. No requiere instalación ni compilación.
 
 La documentación de la experiencia y sus controles está en [apertura/README.md](apertura/README.md).
 La presentación del proyecto se puede abrir directamente en `http://127.0.0.1:4173/proyecto.html`.
+La invitación está en `http://127.0.0.1:4173/invitacion.html`, con un llamado sobre negro e información provisional.
 La procedencia de las marcas y las decisiones visuales está en [IdentidadVisual/README.md](IdentidadVisual/README.md).
 
 ## Vercel

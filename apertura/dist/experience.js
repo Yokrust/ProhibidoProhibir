@@ -3,12 +3,13 @@ import { SoundScore } from './sound.js?v=16';
 import { TypeIntervention } from './typography.js?v=16';
 import { WhiteSpace } from './white-space.js?v=15';
 import { INTRO_DURATION, TYPE_START, WHITE_START, phaseAt, typeActAt } from './sequence.js?v=16';
+import { ProjectReading } from './project-reading.js?v=18';
+import { InvitationSurface } from './invitation.js?v=18';
 
 const scene=document.getElementById('experience');
 const canvas=document.getElementById('light-sea');
 const entry=document.getElementById('entry');
 const enterButton=document.getElementById('enter');
-const quietButton=document.getElementById('enter-quiet');
 const entryNote=document.getElementById('entry-note');
 const entryError=document.getElementById('entry-error');
 const status=document.getElementById('status');
@@ -16,9 +17,40 @@ const typeStage=document.getElementById('type-stage');
 const typeIntervention=new TypeIntervention(typeStage);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const score=new SoundScore();
-const state={time:0,mode:'entry',frame:0,last:0,phase:-1,typeAct:'',width:1,height:1,starting:false,startToken:0,manualReduced:false};
+const state={time:0,mode:'entry',frame:0,last:0,phase:-1,typeAct:'',width:1,height:1,starting:false,startToken:0};
 const white=new WhiteSpace(document.getElementById('white-space'),()=>{
   if(state.mode==='white'){white.update(0);schedule();}
+});
+let readingReturn='white';
+const reading=new ProjectReading({
+  scene,root:document.getElementById('project-reading'),link:white.projectLink,
+  signature:white.signature.querySelector('img'),motion,
+  pause(){
+    readingReturn=state.mode;
+    state.mode='project';state.last=0;cancelAnimationFrame(state.frame);state.frame=0;
+    white.cancel();white.active=false;score.disable();score.context?.suspend().catch(()=>{});
+    scene.dataset.mode='project';scene.dataset.sound='off';
+  },
+  resume(){
+    if(readingReturn==='entry'){stopToEntry('Experiencia detenida.',false);return;}
+    state.mode='white';state.last=0;white.active=true;resize();white.update(0);schedule();
+  },
+});
+new InvitationSurface({
+  motion,
+  pause(){
+    reading.finish?.();
+    const snapshot={mode:state.mode};state.mode='invitation';state.last=0;
+    cancelAnimationFrame(state.frame);state.frame=0;white.cancel();white.active=false;
+    score.disable();score.context?.suspend().catch(()=>{});
+    scene.dataset.mode='invitation';scene.dataset.sound='off';return snapshot;
+  },
+  resume(snapshot){
+    state.mode=snapshot.mode;state.last=0;scene.dataset.mode=state.mode;
+    if(state.mode==='white'){
+      white.active=true;white.model.reduced=motion.matches;resize();white.update(0);schedule();
+    }else if(state.mode==='entry')resize();
+  },
 });
 let renderer;
 const active=()=>state.mode==='running'||state.mode==='white';
@@ -37,11 +69,12 @@ function makeRenderer(){
   }};
 }
 function resize(){
+  if(state.mode==='project'||state.mode==='invitation')return;
   state.width=scene.clientWidth;state.height=scene.clientHeight;
   const ratio=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1500000/(state.width*state.height)));
   canvas.width=Math.max(1,Math.round(state.width*ratio));canvas.height=Math.max(1,Math.round(state.height*ratio));
   white.resize(state.width,state.height,canvas.width/state.width);
-  renderer.resize();render();
+  renderer.resize();if(state.mode!=='project')render();
 }
 function render(){
   const t=state.time;
@@ -82,20 +115,19 @@ function schedule(){
   if(!state.frame&&active()&&!document.hidden)state.frame=requestAnimationFrame(frame);
 }
 function entryCopy(){
-  enterButton.textContent=motion.matches?'Ver sin animación':'Entrar';
-  entryNote.textContent=motion.matches?'Movimiento reducido activado.':'Luces rápidas y sonido. Esc para salir.';
-  quietButton.hidden=motion.matches;
+  enterButton.textContent='Entrar';
+  entryNote.textContent='Sonido y luces';
 }
 function stopToEntry(message='Experiencia detenida.',focus=true){
   state.startToken++;state.starting=false;state.mode='entry';state.last=0;
   cancelAnimationFrame(state.frame);state.frame=0;score.disable();white.deactivate();
   entry.hidden=false;enterButton.disabled=false;entryError.hidden=true;
   entryCopy();render();status.textContent=message;
+  document.querySelector('meta[name="theme-color"]').content='#000000';
   if(focus&&!document.hidden)enterButton.focus({preventScroll:true});
 }
 async function enter(){
   if(state.starting||active())return;
-  state.manualReduced=false;
   if(motion.matches){
     entry.hidden=true;state.last=0;state.phase=-1;
     openWhite(true);scene.focus({preventScroll:true});return;
@@ -127,25 +159,21 @@ async function enter(){
   }
 }
 enterButton.addEventListener('click',enter);
-quietButton.addEventListener('click',()=>{
-  if(active())return;
-  state.startToken++;state.starting=false;state.manualReduced=true;
-  enterButton.disabled=false;entryError.hidden=true;entry.hidden=true;
-  state.last=0;state.phase=-1;openWhite(true);scene.focus({preventScroll:true});
-});
 document.addEventListener('keydown',event=>{
-  if(event.code==='Escape'&&!event.repeat&&(state.mode!=='entry'||state.starting)){
+  if(event.code==='Escape'&&!event.repeat&&(active()||state.starting)){
     event.preventDefault();stopToEntry();
   }
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&(active()||state.starting))stopToEntry('Experiencia detenida al cambiar de pestaña.',false);
 });
-window.addEventListener('pagehide',()=>stopToEntry('Experiencia detenida.',false));
+window.addEventListener('pagehide',()=>{
+  if(active()||state.starting)stopToEntry('Experiencia detenida.',false);
+});
 motion.addEventListener('change',()=>{
   if(motion.matches&&(state.mode==='running'||state.starting))stopToEntry('Movimiento reducido activado.');
   else if(state.mode==='white'){
-    white.cancel();white.model.reduced=motion.matches||state.manualReduced;
+    white.cancel();white.model.reduced=motion.matches;
     if(white.model.reduced)white.model.age=Math.max(9,white.model.age);
     white.update(0);
   }else entryCopy();
