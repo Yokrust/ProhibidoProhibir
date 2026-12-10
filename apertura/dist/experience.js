@@ -4,7 +4,7 @@ import { TypeIntervention } from './typography.js?v=16';
 import { WhiteSpace } from './white-space.js?v=15';
 import { INTRO_DURATION, TYPE_START, WHITE_START, phaseAt, typeActAt } from './sequence.js?v=16';
 import { ProjectReading } from './project-reading.js?v=18';
-import { InvitationSurface } from './invitation.js?v=18';
+import { InvitationSurface } from './invitation.js?v=20';
 
 const scene=document.getElementById('experience');
 const canvas=document.getElementById('light-sea');

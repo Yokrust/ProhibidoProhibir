@@ -36,13 +36,23 @@ Las marcas se precargan al abrir la página. Entrar activa Web Audio en el gesto
 
 ## Invitación
 
-En el campo blanco, **La invitación** aparece junto a **Leer el proyecto** a los 9 s, sin modificar el modelo de la incisión ni el flujo. En la presentación se accede desde **Invitación** en la navegación y desde **Abrir la invitación**, al final de los colaboradores.
+En el campo blanco, **La invitación** aparece junto a **Leer el proyecto** a los 9 s, sin modificar el modelo de la incisión ni el flujo. En la presentación se accede desde **Invitación** en la navegación y desde **Abrir la invitación**, al final de los colaboradores. La invitación tiene también dirección propia, `invitacion.html`, que lleva directamente a ella: es la que conviene usar en enlaces y códigos QR. Es la misma para cualquier persona; no lleva nombres.
 
-El acceso corta inmediatamente a negro y pausa la superficie anterior. La secuencia es independiente de la apertura original: 180 ms de negro vacío, **TE NECESITAMOS** fijo hasta los 1,9 s, una mano extendida marcada de tinta en el centro hasta los 4,2 s y un corte seco a la información sobre blanco. No hay sonido, disoluciones, desplazamiento, zoom ni nuevos flashes. **Ver la invitación** permite adelantar la lectura. Con movimiento reducido, **Continuar** cambia del llamado a la imagen y **Ver la invitación** abre la información; no hay cambios automáticos.
+Aceptar la invitación es intervenir. Desde el campo blanco o la presentación, el acceso corta inmediatamente a negro y pausa la superficie anterior.
 
-El texto está señalado como **Información provisional** y **Texto de ejemplo**. Formato, lugar, fecha y contacto figuran por definir; no se inventan condiciones ni datos de personas. Volver o Escape recupera la superficie anterior, su posición de lectura y las marcas del campo blanco. Atrás y Adelante conservan este recorrido. La invitación mantiene dirección propia y, sin JavaScript, presenta directamente la información de ejemplo.
+- 180 ms de negro y, después, «TE NECESITAMOS» fijo durante 1,9 s.
+- Corte a la mano sobre negro. La mano espera: «Pon tu mano.» aparece a los 700 ms. Mantener pulsada la mano con el ratón, con uno o varios dedos, o con Espacio o Intro cuando la mano tiene el foco, revela una huella roja bajo cada contacto. Las órdenes cambian a «Mantén.» y «No sueltes.»; si se suelta antes de tiempo, «Otra vez.». La superficie tiembla y, en Android, el teléfono vibra cada vez más deprisa. Con un dedo, el pacto se sella a los 2,6 s; cada dedo más lo acelera. Cada huella se genera por procedimiento: es distinta en cada visita y conserva su forma a cualquier tamaño.
+- Al sellar, corte seco a blanco: «ESTO YA NO SE BORRA.» y un código de cuatro caracteres. La tinta se acumula en el tramo más bajo del borde de la huella principal y desciende una gota. A los 3,6 s, corte a la información.
+- Partes de la información están tapadas con barras de rotulador negro; frotar una barra la borra y descubre el texto en rojo. Deslizar en vertical sobre una barra desplaza la página. **Quitar la censura** lo descubre todo de una vez; los lectores de pantalla leen el texto sin necesidad de frotar.
+- **Tu huella** genera una tarjeta PNG de 1080 × 1920 con «TE NECESITAMOS», las huellas en la disposición del gesto, la gota y el símbolo. **Compartir imagen** aparece donde el navegador permite compartir archivos, normalmente en el móvil; **Guardar imagen** la descarga. Quien salta la mano con **Ver la invitación** encuentra **Dejar mi huella**, que vuelve a la mano.
 
-La mano es una imagen original generada con la herramienta integrada ImageGen, con una composición de tinta y fotocopia en blanco y negro. El original y el prompt final se conservan en `source-art/invitation-mano.png` y `source-art/invitation-mano.prompt.md`; la copia web es `dist/assets/invitation/mano-tinta.webp`.
+No hay sonido ni disoluciones: cada cambio es un corte seco. Con movimiento reducido, **Continuar** sustituye a los cambios automáticos, la superficie no tiembla y la gota aparece ya detenida. Sin JavaScript, la dirección propia presenta directamente la información, sin censura ni tarjeta.
+
+Volver o Escape recupera la superficie anterior, su posición de lectura y las marcas del campo blanco. Atrás y Adelante conservan este recorrido. Cada apertura empieza de nuevo, sin huella y con la censura intacta. Nada se guarda ni se envía: la huella y la tarjeta existen solo en el navegador de quien las hace.
+
+El texto está señalado como **Información provisional** y **Texto de ejemplo**. Formato, lugar, fecha y contacto figuran por definir, también bajo la censura; no se inventan condiciones ni datos de personas. Cuando haya fecha, basta marcarla con `data-card="when"` en `dist/invitacion.html` para que la tarjeta la incluya.
+
+La mano es una fotografía de Melchior Damu publicada en Unsplash («Right person's palm», https://unsplash.com/photos/IvTCN1H4X1k), bajo la [licencia de Unsplash](https://unsplash.com/license): se puede usar y modificar gratis, sin pedir permiso ni dar crédito obligatorio. La copia web, `dist/assets/invitation/mano-abierta.webp`, pasa el fondo a negro puro, gira la foto 26° y la recorta en cuadrado. El original y el detalle del ajuste están en `source-art/mano-melchior-damu-unsplash.jpg` y `source-art/mano-abierta.md`.
 
 ## Ejecución local
 
@@ -50,7 +60,7 @@ La mano es una imagen original generada con la herramienta integrada ImageGen, c
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Abrir `http://127.0.0.1:4173/`. No requiere instalación ni compilación.
+Abrir `http://127.0.0.1:4173/`, o `http://127.0.0.1:4173/invitacion.html` para ir directamente a la invitación. No requiere instalación ni compilación.
 
 ## Archivos
 
@@ -62,12 +72,20 @@ Abrir `http://127.0.0.1:4173/`. No requiere instalación ni compilación.
 - `dist/light-field.js`: campos cromáticos a pantalla completa y figuras fugaces.
 - `dist/experience.js`: dibujo Canvas 2D y ciclo de reproducción.
 - `dist/project-reading.js`: preparación editorial, transición del nombre sobre blanco, pausa sin borrar la huella y navegación con historial.
-- `dist/invitacion.html`, `dist/invitation.css`, `dist/invitation.js` y `dist/invitation-entry.js`: llamado, imagen central, información provisional, interrupción sobre negro y regreso a la superficie anterior.
+- `dist/invitacion.html` y `dist/invitation.css`: la invitación (llamado, mano, huella, información provisional con censura y tarjeta), en su dirección propia y como capa sobre el campo blanco y la presentación.
+- `dist/invitation.js` y `dist/invitation-entry.js`: interrupción sobre negro, pausa de la superficie anterior, historial y regreso; en su dirección propia, la invitación ocupa la página.
+- `dist/pact.js`: actos de la invitación (llamado, mano, huella y lectura) y foco.
+- `dist/pact-hand.js`: contactos sobre la mano, presión, temblor, vibración, sellado y gota de tinta.
+- `dist/fingerprint.js`: huellas por procedimiento, con presilla o espiral, crestas, poros, presión y acumulación de tinta.
+- `dist/censor.js`: barras de censura que se borran al frotar.
+- `dist/pact-card.js`: tarjeta PNG para guardar o compartir.
 - `dist/typography.js`: precarga y composición de las marcas oficiales, adaptadas sin deformación a cada pantalla.
 - `dist/white-space.js`: incisión permanente, resistencia al gesto, acumulación y entrada por ratón, tacto y teclado.
 - `dist/liquid-flow.js`: volumen del líquido, adhesión al borde, descenso viscoso y depósito permanente del rastro.
 - `dist/sound.js`: sonido original de los flashes y corte a silencio en el segundo 9, con control de ganancia y compresión.
 - `dist/assets/*.mp4`: bucles de la revisión anterior, conservados como recursos de trabajo. La página ya no los carga ni reproduce.
+- `source-art/mano-melchior-damu-unsplash.jpg`: fotografía original de la mano (Melchior Damu, Unsplash).
+- `source-art/mano-abierta.md`: crédito, licencia y ajustes de la copia web de la mano.
 - `source-art/nightmare-triptych.png`: imagen original generada para la segunda versión.
 - `source-art/nightmare-triptych.prompt.txt`: prompt completo de esa imagen.
 - `render-films.sh`: reproducción de los tres bucles con FFmpeg.

@@ -4,22 +4,57 @@
 .invitation [hidden]{display:none!important}
 .invitation a{color:inherit;text-underline-offset:4px}
 .invitation a:focus-visible,.invitation button:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.invitation-frame{position:relative;height:100svh;min-height:220px;overflow:hidden;background:#000}
-.invitation-frame:focus,.invitation #invitation-content:focus{outline:none}
-.invitation-title{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);margin:0;font:400 min(14vw,20svh,174px)/.95 'Invitation Display','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em}
-.invitation-title span{display:block}
-.invitation-title span:first-child{font-size:.58em;line-height:1;margin-bottom:.12em}
-.invitation-image{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(42svh,58vw,340px);height:auto;aspect-ratio:1;object-fit:contain}
-.invitation[data-act="black"] .invitation-title,.invitation[data-act="black"] .invitation-image,.invitation[data-act="title"] .invitation-image,.invitation[data-act="image"] .invitation-title{display:none}
-.invitation-continue{position:absolute;left:12%;bottom:max(24px,6svh);min-height:44px;padding:12px 0;border:0;border-radius:0;background:transparent;color:#fff;font:12px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;touch-action:manipulation}
-.invitation[data-act="black"] .invitation-continue{visibility:hidden}
+.invitation .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* The act: a black call, the hand that waits, the print on white. */
+.pact-frame{position:relative;height:100svh;min-height:320px;overflow:hidden;background:#000;color:#fff;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.pact-frame:focus{outline:none}
+.pact[data-act="print"] .pact-frame{background:#fff;color:#000}
+.pact-title{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);margin:0;
+  font:400 min(14vw,20svh,174px)/.95 'Invitation Display','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+.pact-title-lead,.pact-title-word{display:block}
+.pact-title-lead{font-size:.58em;line-height:1;margin-bottom:.12em}
+.pact-surface{position:absolute;inset:0}
+/* The photographed arm reaches the image corner, so the image is anchored past the
+   frame's bottom-left corner: the hand enters from outside the screen. */
+.pact-hand{--hand:min(95svh,108vw,880px);position:absolute;left:calc(var(--hand)*-.06);bottom:calc(var(--hand)*-.04);width:var(--hand);height:var(--hand);
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pact-hand[aria-pressed="true"]{cursor:grabbing}
+/* The hand fills most of the frame: only keyboard use outlines it, inside its edge. */
+.pact .pact-hand:focus,.pact .pact-hand:focus-visible{outline:none}
+.pact[data-input="keyboard"] .pact-hand:focus-visible{outline:1px dashed #fff;outline-offset:-14px}
+.pact-hand-image{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pact-prints{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Commands sit above the hand, where the visitor's own hand never covers them. */
+.pact-prompt,.pact-sealed{position:absolute;left:12%;right:30%;top:max(64px,9svh);pointer-events:none}
+.pact-prompt p,.pact-sealed p{margin:0}
+.pact-prompt-main,.pact-sealed-main{font:400 clamp(30px,5vw,60px)/.95 'Invitation Display','Arial Narrow',Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.pact .pact-prompt-help,.pact .pact-code{margin-top:12px;max-width:24em;font:12px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#bdbdbd}
+.pact .pact-code{color:#555}
+.pact-next{position:absolute;right:12%;top:max(16px,3.5svh);min-height:44px;padding:12px 0;border:0;border-radius:0;background:transparent;color:inherit;
+  font:12px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;touch-action:manipulation}
+.pact[data-act="hand"] .pact-next{color:#bdbdbd}
+.pact-next:hover{color:#d21820}
+
+/* One act at a time, with dry cuts between them. */
+.pact-title,.pact-surface,.pact-prompt,.pact-sealed{display:none}
+.pact[data-act="title"] .pact-title,
+.pact[data-act="hand"] .pact-surface,.pact[data-act="print"] .pact-surface,
+.pact[data-act="hand"] .pact-prompt,.pact[data-act="print"] .pact-sealed{display:block}
+.pact[data-act="print"] .pact-hand{visibility:hidden}
+.pact[data-prompt="hidden"] .pact-prompt,.pact[data-copy="hidden"] .pact-sealed{visibility:hidden}
+
+/* The reading, on white. */
 .invitation[data-act="info"]{background:#fff;color:#000;color-scheme:light}
 .invitation-width{width:76%;max-width:1320px;margin-inline:auto}
 .invitation-header{min-height:126px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
 .invitation-symbol{display:block;width:26px;height:auto}
+.invitation #invitation-content{position:relative}
+.invitation #invitation-content:focus{outline:none}
 .invitation .invitation-provisional{margin:70px 0 30px;font-size:11px;color:#d21820}
 .invitation #invitation-info-title{margin:0;font-size:clamp(46px,7.6vw,112px);line-height:1;letter-spacing:-.06em;font-weight:500}
-.invitation .invitation-lead{max-width:405px;margin:54px 0 138px 38%;font-size:18px;line-height:1.6;letter-spacing:-.018em}
+.invitation .invitation-lead{max-width:405px;margin:54px 0 46px 38%;font-size:18px;line-height:1.6;letter-spacing:-.018em}
 .invitation-row{display:grid;grid-template-columns:38% 62%;padding-block:24px 88px;border-top:1px solid #000}
 .invitation-row h2{margin:0;font-size:12px;line-height:1.5;font-weight:400}
 .invitation-row p{max-width:370px;margin:60px 0 0;font-size:16px;line-height:1.65;letter-spacing:-.012em}
@@ -30,17 +65,42 @@
 .invitation-footer{border-top:1px solid #000;padding-block:28px 54px;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;font-size:11px}
 .invitation-footer img{display:block;width:166px;height:auto}
 .invitation[data-act="info"] a:hover{color:#d21820}
+
+/* Details sit under black marker until rubbed; red was always underneath.
+   Bars take sideways rubbing and leave vertical swipes to scrolling. */
+.pact-censor-note{margin:0 0 118px 38%;max-width:405px;font-size:12px;line-height:1.5}
+.pact-censor-note p{margin:0}
+.pact-uncensor,.pact-card button{min-height:44px;margin:0;padding:12px 0;border:0;border-radius:0;background:transparent;color:inherit;
+  font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;touch-action:manipulation}
+.pact-uncensor:hover,.pact-card button:hover{color:#d21820}
+.pact-js .censored{background:#d21820;color:#fff;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.censor-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.censor-bar{position:absolute;display:block;pointer-events:auto;touch-action:pan-y;cursor:crosshair}
+
+/* The card is the answer: a preview and two plain actions. */
+.pact-card-body{font-size:14px}
+.pact-card-preview{display:block;width:min(270px,62vw);height:auto;aspect-ratio:9/16;margin:36px 0 0;border:1px solid #000;background:#fff}
+.pact-card-actions{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:18px}
+.pact-card-ready,.pact-card-making,.pact-card-failed,.pact-card-empty{display:none}
+.pact-card[data-state="ready"] .pact-card-ready,.pact-card[data-state="empty"] .pact-card-empty{display:block}
+.pact-card[data-state="making"] .pact-card-making,.pact-card[data-state="failed"] .pact-card-failed{display:block}
+.pact-card-empty button{margin-top:18px}
+
+/* Over the white field or the project, the invitation is a layer of its own. */
 html.invitation-open,html.invitation-open body{overflow:hidden!important}
 .invitation-overlay{position:fixed;inset:0;z-index:100;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .invitation-document{width:100%;overflow-x:hidden}
+
 @media(max-width:700px){
+  .pact-title{left:11%;right:11%;font-size:min(14vw,20svh)}
+  .pact-prompt,.pact-sealed{left:11%;right:11%}
+  .pact-next{top:max(10px,2svh);right:11%}
   .invitation-width{width:78%}
-  .invitation-title{left:11%;right:11%;font-size:min(14vw,20svh)}
-  .invitation-continue{left:11%}
   .invitation-header{min-height:100px}
   .invitation .invitation-provisional{margin:58px 0 27px}
   .invitation #invitation-info-title{font-size:clamp(38px,11.8vw,68px)}
-  .invitation .invitation-lead{margin:42px 0 94px;max-width:300px;font-size:16px}
+  .invitation .invitation-lead{margin:42px 0 34px;max-width:300px;font-size:16px}
+  .pact-censor-note{margin:0 0 82px;max-width:300px}
   .invitation-row{display:block;padding-bottom:76px}
   .invitation-row p{margin-top:46px;font-size:15px;line-height:1.7}
   .invitation-details{grid-template-columns:1fr;row-gap:28px;padding-bottom:56px}
@@ -48,4 +108,7 @@ html.invitation-open,html.invitation-open body{overflow:hidden!important}
   .invitation .invitation-draft-note{margin:0 0 82px;max-width:300px}
   .invitation-footer{flex-direction:column;gap:30px}
   .invitation-footer img{width:148px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .pact-prompt,.pact-sealed{left:56%;right:8%;top:50%;transform:translateY(-50%)}
 }
