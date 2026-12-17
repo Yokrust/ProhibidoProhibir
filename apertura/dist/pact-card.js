@@ -1,5 +1,5 @@
-import { Fingerprint } from './fingerprint.js?v=20';
-import { Drip } from './pact-hand.js?v=20';
+import { Fingerprint } from './fingerprint.js?v=21';
+import { Drip } from './pact-hand.js?v=21';
 
 const CARD=Object.freeze({width:1080,height:1920,margin:112});
 const DISPLAY='"Invitation Display", "Arial Narrow", Arial, sans-serif';
@@ -43,7 +43,7 @@ export async function drawCard(pact,{when='',host=location.host}={}){
   const ctx=canvas.getContext('2d'),m=CARD.margin,inner=CARD.width-m*2;
   const [wordmark,symbol]=await Promise.all([
     loadImage('./assets/brand/prohibido-wordmark-red.webp'),
-    loadImage('./assets/brand/prohibido-symbol.svg'),
+    loadImage('./assets/brand/prohibido-symbol.svg?v=21'),
     document.fonts.load(`400 120px ${DISPLAY}`),
   ]);
   ctx.fillStyle='#fff';ctx.fillRect(0,0,CARD.width,CARD.height);
@@ -80,9 +80,9 @@ export async function drawCard(pact,{when='',host=location.host}={}){
   ctx.font=`400 32px ${TEXT}`;
   if(when)ctx.fillText(when,m,1724);
   ctx.fillStyle='#555';ctx.font=`400 26px ${TEXT}`;ctx.fillText(host,m,when?1774:1724);
-  // The symbol SVG only declares a viewBox, so its proportion is set here.
+  // The symbol SVG declares width and height: Firefox refuses to draw an SVG without them.
   const symbolWidth=64;
-  ctx.drawImage(symbol,CARD.width-m-symbolWidth,1630,symbolWidth,symbolWidth*451.783/392.001);
+  ctx.drawImage(symbol,CARD.width-m-symbolWidth,1630,symbolWidth,symbolWidth*symbol.naturalHeight/symbol.naturalWidth);
   return canvas;
 }
 

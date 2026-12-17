@@ -1,6 +1,6 @@
-import { HandPact } from './pact-hand.js?v=20';
-import { Censor } from './censor.js?v=20';
-import { CardMaker } from './pact-card.js?v=20';
+import { HandPact } from './pact-hand.js?v=21';
+import { Censor } from './censor.js?v=21';
+import { CardMaker } from './pact-card.js?v=21';
 
 /** Milliseconds. The hand waits for the visitor; nothing else waits for anyone. */
 export const PACT_ACTS=Object.freeze({black:180,title:1900,prompt:700,sealedCopy:380,sealed:3600});
@@ -23,7 +23,7 @@ export class Pact {
     this.promptMain=root.querySelector('.pact-prompt-main');this.promptHelp=root.querySelector('.pact-prompt-help');
     this.censorCopy=root.querySelector('.pact-censor-copy');this.uncensor=root.querySelector('.pact-uncensor');
     this.censorText=this.censorCopy.textContent;
-    this.act='';this.time=0;this.last=0;this.frameId=0;this.token=0;this.pact=null;
+    this.act='';this.time=0;this.last=0;this.frameId=0;this.token=0;this.pact=null;this.heldKey='';
     root.classList.add('pact-js');
     this.hand=new HandPact(this.frame,{motion,onSeal:pact=>this.sealed(pact),onChange:()=>this.prompt()});
     this.censor=new Censor(this.content,{onComplete:()=>this.uncensored()});
@@ -36,6 +36,16 @@ export class Pact {
     document.addEventListener('keydown',event=>{
       if(!['Shift','Control','Alt','Meta'].includes(event.key))root.dataset.input='keyboard';
     });
+    // The key that sealed the pact is still held when focus moves on: its repeats and its
+    // release must not activate whatever now has focus, or the sealed act is skipped.
+    document.addEventListener('keydown',event=>{
+      if(this.heldKey&&event.code===this.heldKey)event.preventDefault();
+    },true);
+    document.addEventListener('keyup',event=>{
+      if(this.heldKey&&event.code===this.heldKey){event.preventDefault();this.heldKey='';}
+    },true);
+    // A release outside the window never reaches the page; don't swallow the next press.
+    window.addEventListener('blur',()=>{this.heldKey='';});
     document.addEventListener('pointerdown',event=>{
       root.dataset.input=event.pointerType==='touch'?'touch':'pointer';
     },true);
@@ -56,7 +66,7 @@ export class Pact {
   /** Every opening is a new act: no print yet, and the details censored again. */
   async start(){
     this.stop();const token=this.token;
-    this.hand.reset();this.pact=null;this.card.empty();
+    this.hand.reset();this.pact=null;this.heldKey='';this.card.empty();
     this.censor.reset();this.censorCopy.textContent=this.censorText;this.uncensor.hidden=false;
     this.frame.hidden=false;this.info.hidden=true;this.scrollTop();
     // Black holds until the hand and the display face are decoded, so no cut arrives half-drawn.
@@ -127,7 +137,7 @@ export class Pact {
     this.hand.hand.setAttribute('aria-pressed',String(pressing>0));
   }
   sealed(pact){
-    this.pact=pact;this.code.textContent=`Huella ${pact.code}`;
+    this.pact=pact;this.heldKey=this.hand.sealKey;this.code.textContent=`Huella ${pact.code}`;
     this.setAct('print');
     this.say(`Huella ${pact.code} registrada. Esto ya no se borra.`);
     this.card.make(pact);
@@ -145,7 +155,7 @@ export class Pact {
   }
   /** From the reading, a visitor who skipped the hand can still leave a print. */
   again(){
-    this.hand.reset();this.pact=null;
+    this.hand.reset();this.pact=null;this.heldKey='';
     this.info.hidden=true;this.frame.hidden=false;this.scrollTop();
     this.setAct('hand');
   }

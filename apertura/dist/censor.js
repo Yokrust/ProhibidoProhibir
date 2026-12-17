@@ -1,4 +1,4 @@
-import { hashSeed,random } from './fingerprint.js?v=20';
+import { hashSeed,random } from './fingerprint.js?v=21';
 
 const REVEAL_AT=.55;
 
@@ -10,6 +10,7 @@ const REVEAL_AT=.55;
 export class Censor {
   constructor(container,{onReveal=()=>{},onComplete=()=>{}}={}){
     Object.assign(this,{container,onReveal,onComplete});
+    this.timers=[];
     this.layer=document.createElement('div');
     this.layer.className='censor-layer';this.layer.setAttribute('aria-hidden','true');
     container.append(this.layer);
@@ -27,6 +28,9 @@ export class Censor {
   get progress(){return this.items.filter(item=>item.revealed).length;}
   /** Each new opening of the invitation starts under marker again. */
   reset(){
+    // A staggered reveal still pending from the last opening must not reach this one.
+    for(const timer of this.timers)clearTimeout(timer);
+    this.timers=[];
     for(const item of this.items){
       item.revealed=false;item.strokes=[];item.moves=0;delete item.span.dataset.revealed;
     }
@@ -140,6 +144,6 @@ export class Censor {
   revealAll(immediate=false){
     const pending=this.items.filter(item=>!item.revealed);
     if(immediate){pending.forEach(item=>this.reveal(item));return;}
-    pending.forEach((item,index)=>setTimeout(()=>this.reveal(item),index*110));
+    this.timers.push(...pending.map((item,index)=>setTimeout(()=>this.reveal(item),index*110)));
   }
 }

@@ -1,4 +1,4 @@
-import { Pact } from './pact.js?v=20';
+import { Pact } from './pact.js?v=21';
 
 /**
  * The invitation interrupts either the white field or its editorial reading:

@@ -1,4 +1,4 @@
-import { Fingerprint,hashSeed,random } from './fingerprint.js?v=20';
+import { Fingerprint,hashSeed,random } from './fingerprint.js?v=21';
 
 const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
 const settle=(value,target,dt,speed)=>value+(target-value)*(1-Math.exp(-dt*speed));
@@ -85,7 +85,7 @@ export class HandPact {
     this.pointers=new Map();this.reset();this.bind();
   }
   reset(){
-    this.pointers.clear();this.key=null;this.contacts=[];
+    this.pointers.clear();this.key=null;this.keyCode='';this.sealKey='';this.contacts=[];
     this.active=false;this.sealed=false;this.pressedOnce=false;
     this.charge=0;this.time=0;this.shake=0;this.pulse=0;this.drip=null;this.dirty=true;
     this.baseSeed=hashSeed(Date.now(),Math.random()*1e9,performance.now());
@@ -122,7 +122,7 @@ export class HandPact {
       if(event.repeat||this.key)return;
       const rect=this.frame.getBoundingClientRect(),box=this.box();
       this.key=this.touch(rect.left+box.x+box.w*PALM.x,rect.top+box.y+box.h*PALM.y,false);
-      this.key.pressed=true;this.onChange();
+      this.keyCode=event.code;this.key.pressed=true;this.onChange();
     });
     this.hand.addEventListener('keyup',event=>{
       if(!this.key||!['Space','Enter'].includes(event.code))return;
@@ -225,6 +225,8 @@ export class HandPact {
   }
   seal(){
     if(this.sealed)return;
+    // The key that sealed is usually still down; the act needs to know until it is released.
+    this.sealKey=this.key?this.keyCode:'';
     this.release();this.sealed=true;this.charge=1;this.shake=0;this.surface.style.transform='';
     // Every finger that touched leaves a readable mark.
     for(const contact of this.contacts)contact.ink=Math.max(contact.ink,.55);
